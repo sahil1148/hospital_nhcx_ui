@@ -1,0 +1,42 @@
+<!-- src/app/features/preauth/preauth-submit/preauth-submit.component.html -->
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>Step 2 — Pre-Authorization</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <mat-form-field appearance="outline">
+        <mat-label>Patient ID</mat-label>
+        <input matInput type="number" formControlName="patientId" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Diagnosis Code (ICD-10)</mat-label>
+        <input matInput formControlName="diagnosisCode" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Diagnosis Description</mat-label>
+        <input matInput formControlName="diagnosisDescription" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Procedure Code</mat-label>
+        <input matInput formControlName="procedureCode" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Procedure Description</mat-label>
+        <input matInput formControlName="procedureDescription" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Estimated Amount (₹)</mat-label>
+        <input matInput type="number" formControlName="estimatedAmount" />
+      </mat-form-field>
+      <button mat-raised-button color="primary"
+              type="submit" [disabled]="loading">
+        {{ loading ? 'Submitting...' : 'Submit Pre-Auth' }}
+      </button>
+    </form>
+    <div *ngIf="result" class="result-box">
+      <p>Reference: <strong>{{ result.referenceNumber }}</strong></p>
+      <p>Status: <strong>{{ result.status }}</strong></p>
+    </div>
+  </mat-card-content>
+</mat-card>

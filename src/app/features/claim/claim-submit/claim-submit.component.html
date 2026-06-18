@@ -1,0 +1,34 @@
+<!-- src/app/features/claim/claim-submit/claim-submit.component.html -->
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>Step 4 — Final Bill / Claim</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <mat-form-field appearance="outline">
+        <mat-label>Patient ID</mat-label>
+        <input matInput type="number" formControlName="patientId" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Pre-Auth ID (optional)</mat-label>
+        <input matInput type="number" formControlName="preAuthId" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Total Billed Amount (₹)</mat-label>
+        <input matInput type="number" formControlName="totalBilledAmount" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>TDS Amount (₹)</mat-label>
+        <input matInput type="number" formControlName="tdsAmount" />
+      </mat-form-field>
+      <button mat-raised-button color="primary"
+              type="submit" [disabled]="loading">
+        {{ loading ? 'Submitting...' : 'Submit Claim' }}
+      </button>
+    </form>
+    <div *ngIf="result" class="result-box">
+      <p>Reference: <strong>{{ result.referenceNumber }}</strong></p>
+      <p>Status: <strong>{{ result.status }}</strong></p>
+    </div>
+  </mat-card-content>
+</mat-card>

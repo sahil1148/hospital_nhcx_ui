@@ -1,0 +1,55 @@
+<!-- src/app/features/settlement/settlement-process.component.ts/settlement-process.component.ts.component.html -->
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>Step 5 — Settlement</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <mat-form-field appearance="outline">
+        <mat-label>Claim ID</mat-label>
+        <input matInput type="number" formControlName="claimId" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>UTR Number</mat-label>
+        <input matInput formControlName="utrNumber" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Payment Date</mat-label>
+        <input matInput type="date" formControlName="paymentDate" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Payment Mode</mat-label>
+        <mat-select formControlName="paymentMode">
+          <mat-option value="NEFT">NEFT</mat-option>
+          <mat-option value="RTGS">RTGS</mat-option>
+          <mat-option value="IMPS">IMPS</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Settled Amount (₹)</mat-label>
+        <input matInput type="number" formControlName="settledAmount" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>TDS Deducted (₹)</mat-label>
+        <input matInput type="number" formControlName="tdsDeducted" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Disallowed Amount (₹)</mat-label>
+        <input matInput type="number" formControlName="disallowedAmount" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Disallowance Reason</mat-label>
+        <input matInput formControlName="disallowanceReason" />
+      </mat-form-field>
+      <button mat-raised-button color="primary"
+              type="submit" [disabled]="loading">
+        {{ loading ? 'Processing...' : 'Process Settlement' }}
+      </button>
+    </form>
+    <div *ngIf="result" class="result-box">
+      <p>UTR: <strong>{{ result.utrNumber }}</strong></p>
+      <p>Status: <strong>{{ result.status }}</strong></p>
+      <p>Amount: <strong>₹{{ result.settledAmount }}</strong></p>
+    </div>
+  </mat-card-content>
+</mat-card>
